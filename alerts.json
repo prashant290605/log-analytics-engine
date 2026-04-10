@@ -1,0 +1,42 @@
+{
+  "rules": [
+    {
+      "name": "global-critical-spike",
+      "severity": "CRITICAL",
+      "threshold": 5,
+      "window_ms": 300000,
+      "alert_type": "threshold",
+      "description": "Critical failures across any service"
+    },
+    {
+      "name": "payment-checkout-failures",
+      "severity": "ERROR",
+      "service": "payment-service",
+      "threshold": 18,
+      "window_ms": 300000,
+      "alert_type": "threshold",
+      "description": "Payment failures during checkout"
+    },
+    {
+      "name": "auth-error-anomaly",
+      "severity": "ERROR",
+      "service": "auth-service",
+      "threshold": 12,
+      "window_ms": 300000,
+      "alert_type": "anomaly",
+      "stddev_multiplier": 2.5,
+      "minimum_baseline": 15,
+      "min_samples": 6,
+      "description": "Auth error volume deviates from the recent baseline"
+    },
+    {
+      "name": "order-latency-errors",
+      "severity": "WARN",
+      "service": "order-service",
+      "threshold": 40,
+      "window_ms": 300000,
+      "alert_type": "threshold",
+      "description": "Order service is emitting too many latency warnings"
+    }
+  ]
+}
